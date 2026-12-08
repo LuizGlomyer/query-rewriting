@@ -17,6 +17,8 @@ Run the scripts in this order:
 
 Run all commands from the repository root.
 
+Shared paths and experiment settings are defined in `scripts/scifact/config.py`. Change values such as `SEED`, `SAMPLE_SIZE`, `TEMPERATURE`, `TIMEOUT_SECONDS`, and `MAX_ATTEMPTS` there before running the pipeline.
+
 ## 1. Download the SciFact collection
 
 ```bash
@@ -89,7 +91,7 @@ python scripts/scifact/3_generate_dataset_a.py
 - Reads the selected documents from `candidates.jsonl`.
 - Reads the instructions from `prompts/dataset_a_v1.txt`.
 - Sends each title and abstract to Ollama's chat endpoint at `http://localhost:11434/api/chat`.
-- Requests JSON output, disables thinking, and uses temperature `0.2` and seed `42`.
+- Requests JSON output, disables thinking, and uses temperature `0.7` and seed `42`.
 - Validates that the response contains a non-empty `query` string.
 - Normalizes whitespace in the generated query.
 - Appends successful and failed records to `dataset_a.jsonl`.
@@ -119,8 +121,8 @@ The script supports resuming:
 
 It creates or updates:
 
-- `collections/scifact/candidates/dataset_a.jsonl`: append-only successful and failed generation records.
-- `collections/scifact/candidates/dataset_a_manifest.json`: run settings and success/failure counts.
+- `collections/scifact/dataset_a/dataset_a.jsonl`: append-only successful and failed generation records.
+- `collections/scifact/dataset_a/dataset_a_manifest.json`: run settings and success/failure counts.
 
 If generation is interrupted, rerunning the script will continue with documents that do not already have a successful record.
 
@@ -144,8 +146,8 @@ python scripts/scifact/4_validate_dataset_a.py
 
 It creates:
 
-- `collections/scifact/candidates/dataset_a_validation_report.json`: machine-readable validation results.
-- `collections/scifact/candidates/dataset_a_review.jsonl`: one record per successful query, linked to its source title and text.
+- `collections/scifact/dataset_a/dataset_a_validation_report.json`: machine-readable validation results.
+- `collections/scifact/dataset_a/dataset_a_review.jsonl`: one record per successful query, linked to its source title and text.
 
 A review record has this shape:
 
@@ -166,7 +168,8 @@ After a complete run, the candidates directory should contain:
 ```text
 collections/scifact/candidates/
 ├── candidates.jsonl
-├── candidates_manifest.json
+└── candidates_manifest.json
+collections/scifact/dataset_a/
 ├── dataset_a.jsonl
 ├── dataset_a_manifest.json
 ├── dataset_a_validation_report.json
@@ -182,4 +185,4 @@ The first two files describe the selected candidates. `dataset_a.jsonl` contains
 - Rerunning `3_generate_dataset_a.py` skips document IDs that already have a successful query and retries only missing or failed IDs.
 - Rerunning `4_validate_dataset_a.py` replaces the validation report and review file with the latest results.
 
-If document selection is rerun after successful generation, old IDs in `dataset_a.jsonl` are preserved. The validator will mark documents outside the new candidate set as unexpected IDs and skip them in the review file.
+If document selection is rerun after successful generation, old IDs in `dataset_a/dataset_a.jsonl` are preserved. The validator will mark documents outside the new candidate set as unexpected IDs and skip them in the review file.

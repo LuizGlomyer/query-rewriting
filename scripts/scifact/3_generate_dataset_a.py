@@ -9,39 +9,24 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-
-INPUT_PATH = (
-    PROJECT_ROOT
-    / "collections"
-    / "scifact"
-    / "candidates"
-    / "candidates.jsonl"
+from config import (
+    CANDIDATES_PATH,
+    DATASET_A_MANIFEST_PATH,
+    DATASET_A_PATH,
+    MAX_ATTEMPTS,
+    MODEL,
+    OLLAMA_URL,
+    PROMPT_PATH,
+    PROMPT_VERSION,
+    PROJECT_ROOT,
+    SEED,
+    TEMPERATURE,
+    TIMEOUT_SECONDS,
 )
-OUTPUT_PATH = (
-    PROJECT_ROOT
-    / "collections"
-    / "scifact"
-    / "candidates"
-    / "dataset_a.jsonl"
-)
-MANIFEST_PATH = (
-    PROJECT_ROOT
-    / "collections"
-    / "scifact"
-    / "candidates"
-    / "dataset_a_manifest.json"
-)
-PROMPT_PATH = PROJECT_ROOT / "prompts" / "dataset_a_v1.txt"
 
-OLLAMA_URL = "http://localhost:11434/api/chat"
-MODEL = "qwen3.5:9b"
-
-TEMPERATURE = 0.7
-SEED = 42
-TIMEOUT_SECONDS = 300
-MAX_ATTEMPTS = 3
-PROMPT_VERSION = "v1"
+INPUT_PATH = CANDIDATES_PATH
+OUTPUT_PATH = DATASET_A_PATH
+MANIFEST_PATH = DATASET_A_MANIFEST_PATH
 
 
 def read_jsonl(path: Path) -> list[dict]:

@@ -8,13 +8,18 @@ import statistics
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-CANDIDATES = ROOT / "collections" / "scifact" / "candidates"
+from config import (
+    CANDIDATES_PATH,
+    DATASET_A_PATH,
+    DATASET_A_REVIEW_PATH,
+    DATASET_A_VALIDATION_REPORT_PATH,
+    PROJECT_ROOT,
+)
 
-INPUT_PATH = CANDIDATES / "candidates.jsonl"
-OUTPUT_PATH = CANDIDATES / "dataset_a.jsonl"
-REPORT_PATH = CANDIDATES / "dataset_a_validation_report.json"
-REVIEW_PATH = CANDIDATES / "dataset_a_review.jsonl"
+INPUT_PATH = CANDIDATES_PATH
+OUTPUT_PATH = DATASET_A_PATH
+REPORT_PATH = DATASET_A_VALIDATION_REPORT_PATH
+REVIEW_PATH = DATASET_A_REVIEW_PATH
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -161,7 +166,7 @@ def main() -> None:
             ),
             "max": max(query_lengths) if query_lengths else None,
         },
-        "review_file": str(REVIEW_PATH.relative_to(ROOT)),
+        "review_file": str(REVIEW_PATH.relative_to(PROJECT_ROOT)),
     }
 
     REPORT_PATH.write_text(

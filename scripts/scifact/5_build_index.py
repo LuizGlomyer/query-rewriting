@@ -1,0 +1,5 @@
+- Ler o corpus original.
+- Preparar os campos de título e texto.
+- Construir um índice BM25.
+- Armazenar o índice em um diretório separado.
+- Permitir reutilização do índice sem precisar reconstruí-lo a cada execução.

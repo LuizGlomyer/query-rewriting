@@ -5,18 +5,16 @@
 import json
 import urllib.request
 import zipfile
-from pathlib import Path, PurePosixPath
+from pathlib import PurePosixPath
 
-URL = (
-    "https://public.ukp.informatik.tu-darmstadt.de/"
-    "thakur/BEIR/datasets/scifact.zip"
+from config import (
+    DATASET_URL,
+    DOWNLOAD_TIMEOUT_SECONDS,
+    RAW_DIR,
+    SCIFACT_DIR,
+    ZIP_PATH,
+    CORPUS_PATH,
 )
-
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DATA_DIR = PROJECT_ROOT / "collections" / "scifact"
-ZIP_PATH = DATA_DIR / "scifact.zip"
-RAW_DIR = DATA_DIR / "raw"
-CORPUS_PATH = RAW_DIR / "scifact" / "corpus.jsonl"
 
 
 def download_dataset() -> None:
@@ -25,13 +23,15 @@ def download_dataset() -> None:
         print(f"Archive already exists: {ZIP_PATH}")
         return
 
-    print(f"Downloading SciFact from:\n{URL}")
+    print(f"Downloading SciFact from:\n{DATASET_URL}")
     request = urllib.request.Request(
-        URL,
+        DATASET_URL,
         headers={"User-Agent": "query-rewriting-poc/1.0"},
     )
 
-    with urllib.request.urlopen(request, timeout=120) as response:
+    with urllib.request.urlopen(
+        request, timeout=DOWNLOAD_TIMEOUT_SECONDS
+    ) as response:
         with ZIP_PATH.open("wb") as destination:
             while chunk := response.read(1024 * 1024):
                 destination.write(chunk)
@@ -127,7 +127,7 @@ def validate_corpus() -> None:
 
 
 def main() -> None:
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    SCIFACT_DIR.mkdir(parents=True, exist_ok=True)
     download_dataset()
 
     if not zipfile.is_zipfile(ZIP_PATH):

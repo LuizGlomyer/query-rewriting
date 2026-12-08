@@ -4,25 +4,16 @@
 
 import json
 import random
-from pathlib import Path
 
-SEED = 42
-SAMPLE_SIZE = 50
-
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-
-CORPUS_PATH = (
-    PROJECT_ROOT
-    / "collections"
-    / "scifact"
-    / "raw"
-    / "scifact"
-    / "corpus.jsonl"
+from config import (
+    CANDIDATES_DIR,
+    CANDIDATES_MANIFEST_PATH,
+    CANDIDATES_PATH,
+    CORPUS_PATH,
+    PROJECT_ROOT,
+    SAMPLE_SIZE,
+    SEED,
 )
-
-OUTPUT_DIR = PROJECT_ROOT / "collections" / "scifact" / "candidates"
-OUTPUT_PATH = OUTPUT_DIR / "candidates.jsonl"
-MANIFEST_PATH = OUTPUT_DIR / "candidates_manifest.json"
 
 
 def load_documents() -> list[dict]:
@@ -84,9 +75,9 @@ def main() -> None:
         documents, sample_size
     )
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    CANDIDATES_DIR.mkdir(parents=True, exist_ok=True)
 
-    with OUTPUT_PATH.open("w", encoding="utf-8") as file:
+    with CANDIDATES_PATH.open("w", encoding="utf-8") as file:
         for document in selected:
             file.write(
                 json.dumps(document, ensure_ascii=False) + "\n"
@@ -95,7 +86,7 @@ def main() -> None:
     manifest = {
         "collection": "SciFact",
         "source": str(CORPUS_PATH.relative_to(PROJECT_ROOT)),
-        "output": str(OUTPUT_PATH.relative_to(PROJECT_ROOT)),
+        "output": str(CANDIDATES_PATH.relative_to(PROJECT_ROOT)),
         "selection_method": "random_sample_without_replacement",
         "seed": SEED,
         "requested_sample_size": SAMPLE_SIZE,
@@ -104,7 +95,7 @@ def main() -> None:
         "fields": ["document_id", "title", "text"],
     }
 
-    MANIFEST_PATH.write_text(
+    CANDIDATES_MANIFEST_PATH.write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
@@ -112,8 +103,8 @@ def main() -> None:
     print("Selection complete")
     print(f"Eligible documents: {len(documents)}")
     print(f"Selected documents: {sample_size}")
-    print(f"Input dataset: {OUTPUT_PATH}")
-    print(f"Manifest: {MANIFEST_PATH}")
+    print(f"Input dataset: {CANDIDATES_PATH}")
+    print(f"Manifest: {CANDIDATES_MANIFEST_PATH}")
 
 
 if __name__ == "__main__":
