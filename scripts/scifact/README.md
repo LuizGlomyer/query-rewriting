@@ -13,6 +13,8 @@ Run the scripts in this order:
 2. 2_select_documents.py
 3. 3_generate_dataset_a.py
 4. 4_validate_dataset_a.py
+5. 5_build_index.py
+6. 6_test_index_retrieval.py
 ```
 
 Run all commands from the repository root.
@@ -161,6 +163,24 @@ A review record has this shape:
 }
 ```
 
+## 5. Build the SciFact BM25 index
+
+```bash
+python scripts/scifact/5_build_index.py
+```
+
+The index builder reads the full corpus from `collections/scifact/raw/scifact/corpus.jsonl`, converts it to Pyserini's JSONL format under `collections/scifact/pyserini_corpus/`, and builds the BM25 index under `collections/scifact/index/bm25/`. The manifest is written to `collections/scifact/index/bm25_manifest.json`. Use `--threads` to change the indexing thread count or `--overwrite` to replace an existing index.
+
+`pyserini_corpus/` exists because the BEIR source corpus uses `_id`, `title`, and `text` fields, while Pyserini's `JsonCollection` expects each JSONL record to have an `id` and searchable `contents` field. The index builder creates this converted copy by combining each document's title and text. Pyserini reads that directory to build the Lucene index; the original corpus remains unchanged. The converted corpus can also be inspected or reused when rebuilding the index.
+
+## 6. Test BM25 retrieval
+
+```bash
+python scripts/scifact/6_test_index_retrieval.py
+```
+
+`6_test_index_retrieval.py` runs a sample query against the configured BM25 index and prints the top 10 document IDs, scores, and content previews (up to 500 characters). Run `5_build_index.py` first to create the index.
+
 ## Generated files
 
 After a complete run, the candidates directory should contain:
@@ -184,5 +204,6 @@ The first two files describe the selected candidates. `dataset_a.jsonl` contains
 - Rerunning `2_select_documents.py` regenerates the same 50-document sample with seed `42`, overwriting the candidate dataset and its manifest.
 - Rerunning `3_generate_dataset_a.py` skips document IDs that already have a successful query and retries only missing or failed IDs.
 - Rerunning `4_validate_dataset_a.py` replaces the validation report and review file with the latest results.
+- Run `5_build_index.py` to prepare the full raw SciFact corpus and build the Pyserini BM25 index. It refuses to overwrite an existing index unless `--overwrite` is supplied.
 
 If document selection is rerun after successful generation, old IDs in `dataset_a/dataset_a.jsonl` are preserved. The validator will mark documents outside the new candidate set as unexpected IDs and skip them in the review file.
