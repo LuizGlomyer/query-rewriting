@@ -20,9 +20,9 @@ CORPUS_PATH = (
     / "corpus.jsonl"
 )
 
-OUTPUT_DIR = PROJECT_ROOT / "collections" / "scifact" / "processed"
-OUTPUT_PATH = OUTPUT_DIR / "dataset_a_inputs.jsonl"
-MANIFEST_PATH = OUTPUT_DIR / "dataset_a_inputs_manifest.json"
+OUTPUT_DIR = PROJECT_ROOT / "collections" / "scifact" / "candidates"
+OUTPUT_PATH = OUTPUT_DIR / "candidates.jsonl"
+MANIFEST_PATH = OUTPUT_DIR / "candidates_manifest.json"
 
 
 def load_documents() -> list[dict]:

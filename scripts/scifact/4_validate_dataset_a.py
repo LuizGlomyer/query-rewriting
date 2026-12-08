@@ -1,6 +1,6 @@
 
 #!/usr/bin/env python3
-"""Audit Dataset A and prepare examples for manual review."""
+"""Validate Dataset A and prepare examples for manual review."""
 
 import json
 import re
@@ -9,12 +9,12 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PROCESSED = ROOT / "collections" / "scifact" / "processed"
+CANDIDATES = ROOT / "collections" / "scifact" / "candidates"
 
-INPUT_PATH = PROCESSED / "dataset_a_inputs.jsonl"
-OUTPUT_PATH = PROCESSED / "dataset_a.jsonl"
-REPORT_PATH = PROCESSED / "dataset_a_audit_report.json"
-REVIEW_PATH = PROCESSED / "dataset_a_review.jsonl"
+INPUT_PATH = CANDIDATES / "candidates.jsonl"
+OUTPUT_PATH = CANDIDATES / "dataset_a.jsonl"
+REPORT_PATH = CANDIDATES / "dataset_a_validation_report.json"
+REVIEW_PATH = CANDIDATES / "dataset_a_review.jsonl"
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -169,7 +169,7 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    print("Dataset A audit")
+    print("Dataset A validation")
     print("----------------------")
     print(f"Input documents: {len(inputs)}")
     print(f"Output records: {len(outputs)}")

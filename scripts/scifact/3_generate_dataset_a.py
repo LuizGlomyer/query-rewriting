@@ -15,21 +15,21 @@ INPUT_PATH = (
     PROJECT_ROOT
     / "collections"
     / "scifact"
-    / "processed"
-    / "dataset_a_inputs.jsonl"
+    / "candidates"
+    / "candidates.jsonl"
 )
 OUTPUT_PATH = (
     PROJECT_ROOT
     / "collections"
     / "scifact"
-    / "processed"
+    / "candidates"
     / "dataset_a.jsonl"
 )
 MANIFEST_PATH = (
     PROJECT_ROOT
     / "collections"
     / "scifact"
-    / "processed"
+    / "candidates"
     / "dataset_a_manifest.json"
 )
 PROMPT_PATH = PROJECT_ROOT / "prompts" / "dataset_a_v1.txt"
@@ -37,7 +37,7 @@ PROMPT_PATH = PROJECT_ROOT / "prompts" / "dataset_a_v1.txt"
 OLLAMA_URL = "http://localhost:11434/api/chat"
 MODEL = "qwen3.5:9b"
 
-TEMPERATURE = 0.2
+TEMPERATURE = 0.7
 SEED = 42
 TIMEOUT_SECONDS = 300
 MAX_ATTEMPTS = 3
